@@ -69,7 +69,10 @@ Ambas laptops tienen que estar en la misma red Wi-Fi y tener el proyecto instala
    npm run electron:medico
    ```
 
-   Si Windows pide permiso en el firewall, permitan el acceso solo en redes privadas. En el panel «Vincular el equipo del paciente»
+   Si Windows pide permiso en el firewall, permitan el acceso solo en redes privadas. En una red ajena, como la de la
+   universidad, Windows la marca como pública y bloquea la conexión: sigan la excepción de la
+   [guía de prueba](guias/PRUEBA_DOS_LAPTOPS.md#3-arranque-y-vinculación) (permitir «Pública» solo durante la
+   prueba y desmarcarla al terminar). En el panel «Vincular el equipo del paciente»
    aparece el código de vinculación de 10 caracteres y, en letra pequeña debajo, la dirección de la laptop (por ejemplo
    `192.168.1.20:47100`).
 

@@ -62,7 +62,20 @@ No registrar nombres de usuario, nombres de equipo ni direcciones MAC.
 
    - **Windows** mostrará «Firewall de Windows Defender bloqueó algunas características de Electron». Marcar solo
      **Redes privadas** y pulsar «Permitir acceso». La red Wi-Fi debe estar como **privada** (Configuración → Red e
-     Internet → Wi-Fi → propiedades de la red → «Red privada»). No marcar «Redes públicas».
+     Internet → Wi-Fi → propiedades de la red → «Red privada»). No marcar «Redes públicas», salvo en la excepción
+     de abajo.
+   - **Excepción: red que no es nuestra (universidad).** Windows guarda el perfil por red: una red nueva, como la de
+     la universidad, queda como **pública** y la regla de redes privadas no aplica (la búsqueda no encuentra al
+     médico y la dirección tampoco conecta). No marcar como privada una red ajena; en su lugar, **solo en la laptop
+     M y solo durante la prueba**:
+     1. Inicio → «Permitir una aplicación a través del Firewall de Windows» → «Cambiar la configuración» (pide
+        permisos de administrador).
+     2. En cada entrada **Electron**, marcar también **«Pública»** (dejar «Privada») y «Aceptar».
+     3. Al terminar, **desmarcar «Pública»** (ver § 6).
+
+     La laptop P no necesita nada: solo inicia conexiones. Para comprobarlo antes, en casa: poner temporalmente la
+     red de casa de la laptop M como **pública**, vincular, y regresarla a privada. Si no se quiere tocar el
+     firewall, compartir la red desde un celular y marcar esa red (propia) como privada en la laptop M.
    - **macOS** preguntará si «Electron» puede aceptar conexiones entrantes: «Permitir».
    - En el panel «Vincular el equipo del paciente» aparece el **Código** (p. ej. `7KQ2M-9XD4T`) y, en letra pequeña
      debajo, la **Dirección** (p. ej. `192.168.1.20:47100 (Wi-Fi)`). Si hay varias direcciones, usar la del
@@ -110,7 +123,7 @@ Seguir el [guion de demostración](GUION_DEMO.md) (pasos 2 a 9) entre las dos la
 | B18 | Código equivocado | P escribe un código inventado con M abierta | «Hay computadoras de médico en esta red, pero ninguna tiene este código.» M no suma «equipos rechazados» |
 | B19 | Dos médicos en la red | Tercera computadora con `npm run electron:medico`; P escribe el código de M | P se vincula con su médico según el código; la tercera computadora no registra rechazos |
 | B20 | Respaldo con la dirección | P: «Conectar escribiendo la dirección», con la dirección pequeña de M y el código | Conectado; «Buscar automáticamente» regresa a la búsqueda |
-| B21 | Red de la universidad | Repetir B16 en la red de la universidad y anotar el resultado | Anotar si la búsqueda llega; si no, si llega con la dirección (B20); si no, usar el punto de acceso de un celular |
+| B21 | Red de la universidad | Con la excepción de redes públicas del § 3 en M, repetir B16 en la red de la universidad y anotar el resultado | Anotar si la búsqueda llega; si no, si llega con la dirección (B20); si no, usar el punto de acceso de un celular |
 
 ## 5. Registro
 
@@ -156,5 +169,7 @@ Cualquier diferencia entre lo enviado y lo recibido es un **incidente**: anotar 
 - Opcional (revisión de temporales, RF-18): la app guarda cachés de Chromium sin contenido de la consulta en
   `%APPDATA%\techstar-lsm-consulta\` (Windows) o `~/Library/Application Support/techstar-lsm-consulta/` (macOS).
   Se pueden borrar sin problema.
+- Si se usó la excepción de redes públicas (§ 3), en la laptop M: Inicio → «Permitir una aplicación a través del
+  Firewall de Windows» → «Cambiar la configuración» → en cada entrada Electron, **desmarcar «Pública»** → «Aceptar».
 - Si el firewall de Windows guardó una regla para Electron y se quiere quitar: Panel de control → Firewall de Windows
   Defender → «Permitir una aplicación…» → Electron.
