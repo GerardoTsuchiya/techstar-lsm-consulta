@@ -17,7 +17,7 @@ import { AvisoCamara, PanelCaptura, PanelNoReconocido, PanelProcesando } from '.
 import { useCaptura } from './useCaptura';
 import { MENSAJES_ERROR } from '../comunes/textos';
 import { CatalogoPaciente } from './CatalogoPaciente';
-import { ConversacionPaciente, EstadoEnvio, MensajeMedicoDestacado } from './MensajesPaciente';
+import { ConversacionPaciente, EstadoEnvio, MensajeMedicoDestacado, RecordatorioMedico } from './MensajesPaciente';
 import { RevisionPaciente } from './RevisionPaciente';
 
 interface Props {
@@ -88,6 +88,8 @@ function SesionPaciente(props: {
   const [camara] = useState(() => props.crearCamara());
   const [reconocedor] = useState(() => props.crearReconocedor(politica, catalogo));
   const [avisoAbierto, setAvisoAbierto] = useState(true);
+  /** El aviso de alcance que abre la sesión (no el que se vuelve a abrir con «Alcance»). */
+  const avisoInicial = useRef(true);
   const [confirmarCierre, setConfirmarCierre] = useState(false);
   const [verConversacion, setVerConversacion] = useState(false);
   /** Último mensaje del médico que la persona ya atendió con «Responder» (solo en esta pantalla). */
@@ -108,6 +110,8 @@ function SesionPaciente(props: {
   const enCaptura = turno.fase === 'capturando' || turno.fase === 'procesando';
   const medicoPendiente = ultimoMedico !== undefined && ultimoMedico.id !== respondidoHasta;
   const mostrarMensajeMedico = medicoPendiente && !enCaptura;
+  // Pregunta del médico que todavía no tiene respuesta: se recuerda en el catálogo mientras el paciente elige.
+  const preguntaSinResponder = mensajes.at(-1)?.origen === 'medico' ? ultimoMedico : undefined;
 
   // Al cambiar de paso (catálogo ↔ captura ↔ revisión ↔ mensaje del médico) se muestra desde el principio.
   const paso = mostrarMensajeMedico ? 'medico' : turno.fase === 'enviando' ? 'revision' : turno.fase;
@@ -135,6 +139,18 @@ function SesionPaciente(props: {
       setError(MENSAJES_ERROR[r.error]);
       despachar({ tipo: 'confirmacionFallida' });
     }
+  }
+
+  /**
+   * Al cerrar el aviso con que empieza la sesión, la primera pantalla es la cámara («Captura en LSM»).
+   * Si no hay reconocedor (flujo de producto) no se enciende y queda el catálogo; si la cámara falla, se
+   * vuelve al catálogo con el aviso de siempre. Reabrir «Alcance» después no vuelve a encenderla.
+   */
+  function cerrarAviso() {
+    setAvisoAbierto(false);
+    if (!avisoInicial.current) return;
+    avisoInicial.current = false;
+    captura.iniciar();
   }
 
   async function noEntendi(mensajeId: string) {
@@ -201,8 +217,10 @@ function SesionPaciente(props: {
                 estadoCamara={captura.estadoCamara}
                 catalogo={catalogo}
                 politica={politica}
+                reconocedor={reconocedor}
                 onListo={() => void captura.listo()}
                 onCancelar={captura.cancelar}
+                onCatalogo={captura.cancelar}
               />
             )}
 
@@ -230,22 +248,35 @@ function SesionPaciente(props: {
             {turno.fase === 'seleccion' && (
               <>
                 {captura.aviso && <AvisoCamara aviso={captura.aviso} onCerrar={captura.cerrarAviso} />}
-                {ultimoPropio && <EstadoEnvio mensaje={ultimoPropio} />}
                 {error && (
                   <p className="nota nota--alerta" role="alert">
                     {error}
                   </p>
                 )}
-                <CatalogoPaciente
-                  catalogo={catalogo}
-                  politica={politica}
-                  selecciones={turno.selecciones}
-                  onAlternar={(entradaId) => despachar({ tipo: 'alternarSeleccion', entradaId })}
-                  onRevisar={() => {
-                    setError(null);
-                    despachar({ tipo: 'revisar', envioId: generarId('env') });
-                  }}
-                />
+                <div className="catalogo-paciente__zona">
+                  {/* Contexto junto al catálogo: la pregunta del médico que falta responder, con su video en grande
+                      para no tener que recordarla; si no hay, lo último que dijo el paciente y si llegó. Con una
+                      pregunta pendiente ya se sabe que el médico recibió el mensaje: todo el espacio es para el video. */}
+                  {(ultimoPropio || preguntaSinResponder) && (
+                    <div className="catalogo-paciente__contexto">
+                      {preguntaSinResponder ? (
+                        <RecordatorioMedico mensaje={preguntaSinResponder} catalogo={catalogo} politica={politica} />
+                      ) : (
+                        ultimoPropio && <EstadoEnvio mensaje={ultimoPropio} />
+                      )}
+                    </div>
+                  )}
+                  <CatalogoPaciente
+                    catalogo={catalogo}
+                    politica={politica}
+                    selecciones={turno.selecciones}
+                    onAlternar={(entradaId) => despachar({ tipo: 'alternarSeleccion', entradaId })}
+                    onRevisar={() => {
+                      setError(null);
+                      despachar({ tipo: 'revisar', envioId: generarId('env') });
+                    }}
+                  />
+                </div>
               </>
             )}
 
@@ -278,7 +309,7 @@ function SesionPaciente(props: {
         )}
       </div>
 
-      {avisoAbierto && <AvisoAlcance catalogo={catalogo} politica={politica} onCerrar={() => setAvisoAbierto(false)} />}
+      {avisoAbierto && <AvisoAlcance catalogo={catalogo} politica={politica} onCerrar={cerrarAviso} />}
       {verConversacion && (
         <Dialogo
           titulo="Conversación"
