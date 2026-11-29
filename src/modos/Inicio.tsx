@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import type { PoliticaRecursos } from '../nucleo/tipos';
 import type { TipoReconocedor } from '../reconocimiento/tipoReconocedor';
+import { puente } from '../transporte/puente';
 import { IconoHojas } from '../vistas/comunes/Iconos';
 
+/**
+ * «Paciente por red» se conecta por `ws://` a la app de escritorio del médico en la red local. En la versión
+ * web publicada (HTTPS, sin Electron) el navegador bloquea esa conexión, así que solo se ofrece en
+ * `npm run dev` o dentro de Electron.
+ */
+const PACIENTE_RED_DISPONIBLE = import.meta.env.DEV || puente() !== undefined;
+
 /** Pantalla de arranque: elegir modo y política de recursos. */
-export function Inicio() {
+export function Inicio({ mostrarPacienteRed = PACIENTE_RED_DISPONIBLE }: { mostrarPacienteRed?: boolean }) {
   const [politica, setPolitica] = useState<PoliticaRecursos>('desarrollo');
   const [reconocedor, setReconocedor] = useState<TipoReconocedor>('simulado');
   const url = (modo: string) => `?modo=${modo}&recursos=${politica}`;
@@ -90,13 +98,15 @@ export function Inicio() {
             <span className="modo__desc">Se conecta a la ventana del médico en esta computadora.</span>
           </a>
         </li>
-        <li>
-          <a className="modo" href="?modo=paciente-red" target="_blank" rel="noopener">
-            <span className="modo__num">04</span>
-            <span className="modo__nombre">Paciente por red</span>
-            <span className="modo__desc">Se vincula con la app de escritorio del médico (dirección y código).</span>
-          </a>
-        </li>
+        {mostrarPacienteRed && (
+          <li>
+            <a className="modo" href="?modo=paciente-red" target="_blank" rel="noopener">
+              <span className="modo__num">04</span>
+              <span className="modo__nombre">Paciente por red</span>
+              <span className="modo__desc">Se vincula con la app de escritorio del médico (dirección y código).</span>
+            </a>
+          </li>
+        )}
       </ol>
 
       <p className="inicio__nota">
