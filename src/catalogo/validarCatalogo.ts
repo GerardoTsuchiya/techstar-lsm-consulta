@@ -39,7 +39,7 @@ const ESTADOS_RECURSO: Record<EstadoRecurso, string> = {
   prueba: 'prueba',
 };
 
-/** Uso de cada recurso de sistema (TECHSTAR_MVP.md §6.1). También lo usa `guias/RECURSOS_LSM.md`. */
+/** Uso de cada recurso de sistema. También lo usa `catalogo/RECURSOS_LSM.md`. */
 export const USOS_SISTEMA: Record<ClaveSistema, string> = {
   avisoAlcance: 'Aviso de alcance al iniciar (RF-16, RC-01)',
   revisar: 'Encabezado «Revisa tu mensaje» (RF-03)',
@@ -298,7 +298,7 @@ function validarRecurso(r: unknown, i: number, errores: string[]): Recurso | und
     if (r.tipo === 'marcador-prueba') errores.push(`${donde}: un recurso validado no puede ser «marcador-prueba»; debe ser «video» o «imagen».`);
     if (r.archivo === null) errores.push(`${donde}: un recurso validado necesita su archivo en public/recursos/ («archivo»).`);
     if (r.aprobacion === null) {
-      errores.push(`${donde}: un recurso validado necesita la aprobación de la asociación entrada–recurso: «aprobacion»: { "quien": "...", "fecha": "AAAA-MM-DD" } (TECHSTAR_MVP.md §6.2).`);
+      errores.push(`${donde}: un recurso validado necesita la aprobación de la asociación entrada–recurso: «aprobacion»: { "quien": "...", "fecha": "AAAA-MM-DD" }.`);
     }
   }
 
@@ -455,7 +455,7 @@ export function validarCatalogo(datos: unknown): ResultadoValidacion {
     const quienes = usos.get(r.id) ?? [];
     if (quienes.length === 0) avisos.push(`Recurso ${r.id}: ninguna entrada ni control del sistema lo usa.`);
     if (quienes.length > 1) {
-      avisos.push(`Recurso ${r.id}: lo comparten ${quienes.join(', ')}. Comprueba que el recurso corresponde al mensaje completo de cada una (§6.2).`);
+      avisos.push(`Recurso ${r.id}: lo comparten ${quienes.join(', ')}. Comprueba que el recurso corresponde al mensaje completo de cada una.`);
     }
   }
   const porArchivo = new Map<string, string[]>();

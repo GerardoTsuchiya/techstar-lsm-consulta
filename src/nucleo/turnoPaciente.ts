@@ -3,7 +3,7 @@ import type { Seleccion } from './tipos';
 
 /**
  * Turno del paciente: borrador local que NUNCA sale del equipo del paciente
- * hasta que se confirma (RF-04). Estados explícitos según TECHSTAR_MVP.md §5.
+ * hasta que se confirma (RF-04).
  *
  * Catálogo (etapa A): seleccion → revision → enviando → seleccion.
  * Cámara (etapa C):   seleccion → capturando → procesando → revision | no-reconocido.

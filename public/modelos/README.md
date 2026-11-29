@@ -1,7 +1,6 @@
 # Modelos del reconocedor experimental
 
-Archivos que carga el reconocedor experimental (solo modo desarrollo) **sin internet**. Ver
-[guias/RECONOCEDOR.md](../../guias/RECONOCEDOR.md).
+Archivos que carga el reconocedor experimental (solo modo desarrollo) **sin internet**..
 
 | Archivo | Qué es | Procedencia | Licencia | SHA-256 |
 |---|---|---|---|---|

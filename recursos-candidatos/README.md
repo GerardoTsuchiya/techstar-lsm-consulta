@@ -3,7 +3,7 @@
 Videos descargados el 16/11, 17/11 y 23/11/2026 de las fuentes públicas. **Son candidatos, no recursos validados.**
 38 de ellos ya están conectados a la app como **recursos de prueba** (40 archivos: MED-P-11 y MED-P-16 reutilizan los videos de la intensidad del dolor y de PAC-S-03) (copiados a `public/recursos/` con el ID de la
 entrada; ver D40–D46 y D55 en `Docs/ESTADO_ACTUAL.md`): se ven en modo desarrollo con la etiqueta «LSM sin validar» y en el
-flujo de producto siguen bloqueados. Antes de validarlos falta lo que pide `TECHSTAR_MVP.md` §6.2: que corresponda al
+flujo de producto siguen bloqueados. Antes de validarlos falta: que corresponda al
 mensaje completo, que el uso esté permitido por la fuente y registrar la aprobación entrada–recurso.
 
 | Fuente | Página | Señas en el sitio | Dónde aloja los videos |
@@ -20,8 +20,7 @@ mensaje completo, que el uso esté permitido por la fuente y registrar la aproba
 - `procedencia.json` — por cada video: fuente, nombre de la seña en el sitio, página de origen, URL del video,
   entradas del catálogo para las que es candidato, cobertura, tamaño y fecha de descarga.
 - `inventario-reconocedor.json` — vocabulario del reconocedor experimental: por video, fuente, seña, entrada del
-  catálogo, si la seña es palabra suelta o mensaje completo, y uso (plantilla, desconocida o excluido). Ver
-  [guias/RECONOCEDOR.md](../guias/RECONOCEDOR.md).
+  catálogo, si la seña es palabra suelta o mensaje completo, y uso (plantilla, desconocida o excluido)..
 - `evaluacion-reconocedor.json` — resultados por video de la evaluación preliminar (`npm run evaluar-reconocedor`).
 - `puntos/` — puntos de hombros y manos extraídos de cada video (`npm run herramienta-puntos`); **ignorada por git**.
 - `indices/` — lista completa de señas de cada sitio (nombre, categoría, URL del video), por si se necesitan más.

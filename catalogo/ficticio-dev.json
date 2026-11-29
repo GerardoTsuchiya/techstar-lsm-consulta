@@ -171,7 +171,7 @@
       "icono": "si",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-01",
-      "nota": "Respuesta breve propuesta: falta decidir qué puede responder el paciente (TECHSTAR_MVP.md §6.3)."
+      "nota": "Respuesta breve propuesta: falta decidir qué puede responder el paciente."
     },
     {
       "id": "PAC-R-02",
@@ -182,7 +182,7 @@
       "icono": "no",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-02",
-      "nota": "Respuesta breve propuesta (§6.3)."
+      "nota": "Respuesta breve propuesta."
     },
     {
       "id": "PAC-R-03",
@@ -193,7 +193,7 @@
       "icono": "no-se",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-03",
-      "nota": "Respuesta breve propuesta (§6.3)."
+      "nota": "Respuesta breve propuesta."
     },
     {
       "id": "PAC-R-04",
@@ -204,7 +204,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-04",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-05",
@@ -215,7 +215,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-05",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-06",
@@ -226,7 +226,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-06",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-07",
@@ -237,7 +237,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-07",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-08",
@@ -248,7 +248,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-08",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-09",
@@ -259,7 +259,7 @@
       "icono": "calendario",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-09",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-10",
@@ -270,7 +270,7 @@
       "icono": "no",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-10",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-03, MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-03, MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-11",
@@ -281,7 +281,7 @@
       "icono": "medicamento",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-11",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-12",
@@ -292,7 +292,7 @@
       "icono": "medicamento",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-12",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-13",
@@ -303,7 +303,7 @@
       "icono": "medicamento",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-13",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma."
     },
     {
       "id": "PAC-R-14",
@@ -314,7 +314,7 @@
       "icono": "medicamento",
       "esDolor": false,
       "recursoId": "REC-PRUEBA-PAC-R-14",
-      "nota": "Respuesta breve propuesta (§6.3): responde a MED-P-04. Se puede elegir junto con un síntoma."
+      "nota": "Respuesta breve propuesta: responde a MED-P-04. Se puede elegir junto con un síntoma."
     },
     {
       "id": "MED-P-01",

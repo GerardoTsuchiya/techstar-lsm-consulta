@@ -9,7 +9,7 @@
  * - `cancelar()` detiene la adquisición, apaga la cámara y descarta el clip SIN entregarlo (RF-17).
  * - `liberar()` apaga la cámara y descarta todo; se llama al cerrar la sesión y al salir (RF-18).
  * - Los clips viven solo en memoria: nunca se escriben a disco, ni se envían a otro equipo,
- *   ni se usan para entrenamiento o telemetría (TECHSTAR_MVP.md §5).
+ *   ni se usan para entrenamiento o telemetría.
  */
 export type EstadoCamara =
   /** Sin usar la cámara (estado inicial y después de «Listo», «Cancelar» o liberar). */

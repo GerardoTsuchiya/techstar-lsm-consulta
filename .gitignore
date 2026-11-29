@@ -4,7 +4,7 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# Material de elicitación: NO se sube al repositorio (TECHSTAR_MVP.md §2).
+# Material de elicitación: NO se sube al repositorio.
 # Contiene transcripciones, audio/video y nombres de participantes.
 Entrevistas/
 
@@ -34,9 +34,6 @@ Thumbs.db
 # Se quedan en las computadoras del equipo, fuera del repositorio.
 Docs/
 Presentacion 4 Nov/
-
-# Configuración local de herramientas
-.claude/settings.local.json
 
 # Compilación de Electron
 dist-electron/

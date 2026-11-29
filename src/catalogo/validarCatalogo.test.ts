@@ -38,7 +38,7 @@ describe('Catálogo ficticio en catalogo/ficticio-dev.json', () => {
     expect(catalogoFicticio.entradas.map((e) => e.id)).toEqual([
       'PAC-S-01', 'PAC-S-02', 'PAC-S-03', 'PAC-S-04', 'PAC-S-05', 'PAC-S-06', 'PAC-S-07', 'PAC-S-08',
       'PAC-R-01', 'PAC-R-02', 'PAC-R-03',
-      // Respuestas breves a las preguntas del médico (tiempo, frecuencia y medicamentos), §6.3.
+      // Respuestas breves a las preguntas del médico (tiempo, frecuencia y medicamentos).
       'PAC-R-04', 'PAC-R-05', 'PAC-R-06', 'PAC-R-07', 'PAC-R-08', 'PAC-R-09', 'PAC-R-10',
       'PAC-R-11', 'PAC-R-12', 'PAC-R-13', 'PAC-R-14',
       'MED-P-01', 'MED-P-02', 'MED-P-03', 'MED-P-04', 'MED-P-05', 'MED-P-06',
@@ -52,7 +52,7 @@ describe('Catálogo ficticio en catalogo/ficticio-dev.json', () => {
     expect(catalogoFicticio.entradas.filter((e) => e.esDolor).map((e) => e.id)).toEqual(['PAC-S-01', 'PAC-S-02', 'PAC-S-03']);
     // 19 de entradas + controles del sistema (la etapa C agrega los suyos).
     expect(catalogoFicticio.recursos.length).toBeGreaterThanOrEqual(26);
-    // Ninguno validado: los videos de fuentes externas siguen «prueba» hasta su revisión y aprobación (§6.2).
+    // Ninguno validado: los videos de fuentes externas siguen «prueba» hasta su revisión y aprobación.
     expect(catalogoFicticio.recursos.every((r) => r.estado === 'prueba' && !r.aprobacion)).toBe(true);
   });
 
@@ -79,13 +79,13 @@ describe('Catálogo ficticio en catalogo/ficticio-dev.json', () => {
     }
   });
 
-  it('guias/RECURSOS_LSM.md está generado a partir del archivo de datos', () => {
+  it('catalogo/RECURSOS_LSM.md está generado a partir del archivo de datos', () => {
     const r = validarCatalogo(datos);
     const notas = Object.fromEntries(
       (datos.entradas as Fila[]).filter((e) => typeof e.nota === 'string').map((e) => [e.id, e.nota as string]),
     );
     const esperado = generarDocumentoRecursos(r.cargado!, 'catalogo/ficticio-dev.json', notas);
-    const actual = readFileSync('guias/RECURSOS_LSM.md', 'utf8').replace(/\r\n/g, '\n');
+    const actual = readFileSync('catalogo/RECURSOS_LSM.md', 'utf8').replace(/\r\n/g, '\n');
     expect(actual, 'Ejecuta «npm run docs-recursos»').toBe(esperado);
   });
 
