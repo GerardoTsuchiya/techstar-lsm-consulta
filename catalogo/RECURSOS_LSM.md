@@ -2,7 +2,7 @@
 
 <!-- Documento GENERADO desde catalogo/ficticio-dev.json con `npm run docs-recursos`. No editar a mano: los cambios se pierden. -->
 
-Registro exigido por `TECHSTAR_MVP.md` §6.1. Catálogo: `ficticio-dev-0.1` ([catalogo/ficticio-dev.json](../catalogo/ficticio-dev.json)).
+Catálogo:`ficticio-dev-0.1` ([catalogo/ficticio-dev.json](../catalogo/ficticio-dev.json)).
 Para agregar o cambiar entradas y recursos, ver la sección «Editar el catálogo» del [README](../README.md).
 
 ## Estado general
@@ -29,20 +29,20 @@ Para agregar o cambiar entradas y recursos, ver la sección «Editar el catálog
 | PAC-S-06 | síntoma | El paciente informa que se siente mareado. | Me siento mareado o mareada. | mareo | mareo | **ninguno** | sin recurso | Sin recurso a propósito: prueba el bloqueo en la revisión del paciente. |
 | PAC-S-07 | síntoma | El paciente informa que tiene ganas de vomitar. | Tengo náuseas. | náuseas | nauseas | REC-PRUEBA-PAC-S-07 | prueba |  |
 | PAC-S-08 | síntoma | El paciente informa que se siente muy cansado. | Me siento muy cansado o cansada. | cansancio | cansancio | REC-PRUEBA-PAC-S-08 | prueba |  |
-| PAC-R-01 | respuesta breve | El paciente responde afirmativamente a la pregunta anterior del médico. | Sí. | sí | si | REC-PRUEBA-PAC-R-01 | prueba | Respuesta breve propuesta: falta decidir qué puede responder el paciente (TECHSTAR_MVP.md §6.3). |
-| PAC-R-02 | respuesta breve | El paciente responde negativamente a la pregunta anterior del médico. | No. | no | no | REC-PRUEBA-PAC-R-02 | prueba | Respuesta breve propuesta (§6.3). |
-| PAC-R-03 | respuesta breve | El paciente indica que no sabe la respuesta a la pregunta anterior del médico. | No lo sé. | no sé | no-se | REC-PRUEBA-PAC-R-03 | prueba | Respuesta breve propuesta (§6.3). |
-| PAC-R-04 | respuesta breve | El paciente indica que el síntoma empezó hoy. | Desde hoy. | desde hoy | calendario | REC-PRUEBA-PAC-R-04 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma. |
-| PAC-R-05 | respuesta breve | El paciente indica que el síntoma empezó ayer. | Desde ayer. | desde ayer | calendario | REC-PRUEBA-PAC-R-05 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma. |
-| PAC-R-06 | respuesta breve | El paciente indica que el síntoma empezó anteayer. | Desde antier. | desde antier | calendario | REC-PRUEBA-PAC-R-06 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma. |
-| PAC-R-07 | respuesta breve | El paciente indica que el síntoma empezó hace alrededor de una semana. | Desde hace una semana. | desde hace una semana | calendario | REC-PRUEBA-PAC-R-07 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma. |
-| PAC-R-08 | respuesta breve | El paciente indica que el síntoma empezó hace alrededor de un mes. | Desde hace un mes. | desde hace un mes | calendario | REC-PRUEBA-PAC-R-08 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-01. Se puede elegir junto con un síntoma. |
-| PAC-R-09 | respuesta breve | El paciente indica que lo que pregunta el médico le pasa solo algunas veces. | A veces. | a veces | calendario | REC-PRUEBA-PAC-R-09 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma. |
-| PAC-R-10 | respuesta breve | El paciente indica que nunca le ha pasado lo que pregunta el médico. | Nunca. | nunca | no | REC-PRUEBA-PAC-R-10 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-03, MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma. |
-| PAC-R-11 | respuesta breve | El paciente nombra un analgésico: el medicamento que toma o al que es alérgico. | Analgésico (medicamento para el dolor). | analgésico | medicamento | REC-PRUEBA-PAC-R-11 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
-| PAC-R-12 | respuesta breve | El paciente nombra un antibiótico: el medicamento que toma o al que es alérgico. | Antibiótico. | antibiótico | medicamento | REC-PRUEBA-PAC-R-12 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
-| PAC-R-13 | respuesta breve | El paciente nombra un jarabe: el medicamento que toma o al que es alérgico. | Jarabe. | jarabe | medicamento | REC-PRUEBA-PAC-R-13 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
-| PAC-R-14 | respuesta breve | El paciente indica que toma vitaminas. | Vitaminas. | vitaminas | medicamento | REC-PRUEBA-PAC-R-14 | prueba | Respuesta breve propuesta (§6.3): responde a MED-P-04. Se puede elegir junto con un síntoma. |
+| PAC-R-01 | respuesta breve | El paciente responde afirmativamente a la pregunta anterior del médico. | Sí. | sí | si | REC-PRUEBA-PAC-R-01 | prueba | Respuesta breve propuesta: falta decidir qué puede responder el paciente. |
+| PAC-R-02 | respuesta breve | El paciente responde negativamente a la pregunta anterior del médico. | No. | no | no | REC-PRUEBA-PAC-R-02 | prueba | Respuesta breve propuesta. |
+| PAC-R-03 | respuesta breve | El paciente indica que no sabe la respuesta a la pregunta anterior del médico. | No lo sé. | no sé | no-se | REC-PRUEBA-PAC-R-03 | prueba | Respuesta breve propuesta. |
+| PAC-R-04 | respuesta breve | El paciente indica que el síntoma empezó hoy. | Desde hoy. | desde hoy | calendario | REC-PRUEBA-PAC-R-04 | prueba | Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma. |
+| PAC-R-05 | respuesta breve | El paciente indica que el síntoma empezó ayer. | Desde ayer. | desde ayer | calendario | REC-PRUEBA-PAC-R-05 | prueba | Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma. |
+| PAC-R-06 | respuesta breve | El paciente indica que el síntoma empezó anteayer. | Desde antier. | desde antier | calendario | REC-PRUEBA-PAC-R-06 | prueba | Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma. |
+| PAC-R-07 | respuesta breve | El paciente indica que el síntoma empezó hace alrededor de una semana. | Desde hace una semana. | desde hace una semana | calendario | REC-PRUEBA-PAC-R-07 | prueba | Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma. |
+| PAC-R-08 | respuesta breve | El paciente indica que el síntoma empezó hace alrededor de un mes. | Desde hace un mes. | desde hace un mes | calendario | REC-PRUEBA-PAC-R-08 | prueba | Respuesta breve propuesta: responde a MED-P-01. Se puede elegir junto con un síntoma. |
+| PAC-R-09 | respuesta breve | El paciente indica que lo que pregunta el médico le pasa solo algunas veces. | A veces. | a veces | calendario | REC-PRUEBA-PAC-R-09 | prueba | Respuesta breve propuesta: responde a MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma. |
+| PAC-R-10 | respuesta breve | El paciente indica que nunca le ha pasado lo que pregunta el médico. | Nunca. | nunca | no | REC-PRUEBA-PAC-R-10 | prueba | Respuesta breve propuesta: responde a MED-P-03, MED-P-05 y MED-P-06. Se puede elegir junto con un síntoma. |
+| PAC-R-11 | respuesta breve | El paciente nombra un analgésico: el medicamento que toma o al que es alérgico. | Analgésico (medicamento para el dolor). | analgésico | medicamento | REC-PRUEBA-PAC-R-11 | prueba | Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
+| PAC-R-12 | respuesta breve | El paciente nombra un antibiótico: el medicamento que toma o al que es alérgico. | Antibiótico. | antibiótico | medicamento | REC-PRUEBA-PAC-R-12 | prueba | Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
+| PAC-R-13 | respuesta breve | El paciente nombra un jarabe: el medicamento que toma o al que es alérgico. | Jarabe. | jarabe | medicamento | REC-PRUEBA-PAC-R-13 | prueba | Respuesta breve propuesta: responde a MED-P-03 y MED-P-04. Se puede elegir junto con un síntoma. |
+| PAC-R-14 | respuesta breve | El paciente indica que toma vitaminas. | Vitaminas. | vitaminas | medicamento | REC-PRUEBA-PAC-R-14 | prueba | Respuesta breve propuesta: responde a MED-P-04. Se puede elegir junto con un síntoma. |
 
 ## Entradas del médico
 

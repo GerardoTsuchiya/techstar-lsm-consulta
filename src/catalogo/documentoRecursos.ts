@@ -2,7 +2,7 @@ import type { ClaveSistema, EntradaCatalogo, Recurso } from '../nucleo/tipos';
 import { USOS_SISTEMA, type CatalogoCargado } from './validarCatalogo.ts';
 
 /**
- * Genera `guias/RECURSOS_LSM.md` a partir del archivo de datos del catálogo (TECHSTAR_MVP.md §6.1).
+ * Genera `catalogo/RECURSOS_LSM.md` a partir del archivo de datos del catálogo.
  * Lo usan `npm run docs-recursos` (escribe el documento) y `npm run validar-catalogo`
  * (comprueba que el documento está al día). Solo importa tipos y funciones puras.
  */
@@ -73,7 +73,7 @@ export function generarDocumentoRecursos(cargado: CatalogoCargado, archivoDatos:
     '',
   );
   l.push(
-    `Registro exigido por \`TECHSTAR_MVP.md\` §6.1. Catálogo: \`${catalogo.version}\` ([${archivoDatos}](../${archivoDatos})).`,
+    `Catálogo:\`${catalogo.version}\` ([${archivoDatos}](../${archivoDatos})).`,
     'Para agregar o cambiar entradas y recursos, ver la sección «Editar el catálogo» del [README](../README.md).',
     '',
   );

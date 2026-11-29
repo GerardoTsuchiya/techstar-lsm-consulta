@@ -4,7 +4,7 @@ import { ReconocedorSimulado } from './reconocedorSimulado';
 
 /**
  * Contrato del reconocedor de LSM (etapa C). La vista del paciente solo conoce esta interfaz:
- * el modelo real (pendiente: vocabulario acordado y muestras autorizadas, TECHSTAR_MVP.md §6)
+ * el modelo real (pendiente: vocabulario acordado y muestras autorizadas)
  * se conectará aquí sin cambiar la interfaz ni las reglas de sesión.
  *
  * Reglas para cualquier implementación:
@@ -12,7 +12,7 @@ import { ReconocedorSimulado } from './reconocedorSimulado';
  * - Ante una expresión fuera de su vocabulario responde `desconocido`; nunca adivina la entrada
  *   más parecida (RF-05).
  * - El clip es solo para interpretar este turno: no lo guarda, no lo envía a otro equipo sin un
- *   canal aprobado y no lo usa para entrenamiento ni telemetría (TECHSTAR_MVP.md §5).
+ *   canal aprobado y no lo usa para entrenamiento ni telemetría.
  * - Respeta `senal`: si se cancela o se cierra la sesión, deja de procesar y no devuelve nada útil.
  */
 export type ResultadoReconocimiento =
@@ -32,7 +32,7 @@ export interface Reconocedor {
    * Sordas). Solo con la política `desarrollo`; la pantalla lo marca siempre.
    */
   readonly experimental?: boolean;
-  /** Entradas que el reconocedor cubre de verdad (puede ser menos que el catálogo, §6.3). */
+  /** Entradas que el reconocedor cubre de verdad (puede ser menos que el catálogo). */
   readonly vocabulario: readonly string[];
   reconocer(clip: ClipTemporal, senal: AbortSignal): Promise<ResultadoReconocimiento>;
 }

@@ -18,7 +18,7 @@ export type EstadoRecurso = 'validado' | 'prueba';
 /** `marcador-prueba`: la app dibuja un marcador; no hay archivo. */
 export type TipoRecurso = 'video' | 'imagen' | 'marcador-prueba';
 
-/** Quién aprobó la asociación entrada–recurso y cuándo (TECHSTAR_MVP.md §6.2). */
+/** Quién aprobó la asociación entrada–recurso y cuándo. */
 export interface AprobacionRecurso {
   quien: string;
   /** Fecha AAAA-MM-DD. */
@@ -72,7 +72,7 @@ export interface EntradaCatalogo {
   recomendadas?: string[];
 }
 
-/** Recursos de los controles y avisos del sistema (TECHSTAR_MVP.md §6.1). */
+/** Recursos de los controles y avisos del sistema. */
 export type ClaveSistema =
   | 'avisoAlcance'
   | 'revisar'

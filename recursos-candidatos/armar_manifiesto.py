@@ -59,7 +59,7 @@ PLAN = [
                         ("IZT", "¿Tienes dolor?"), ("IZT", "¿Te duele la cabeza?"), ("IZT", "¿Tienes náuseas?"),
                         ("IZT", "¿Tienes tos?"), ("IZT", "Gracias"), ("IND", "Gracias"), ("IZT", "Hola"),
                         ("IZT", "Ayudar"), ("IND", "Ayudar"), ("IZT", "Equivocar"), ("IZT", "Descansar")]),
-    # Respuestas breves del paciente a las preguntas del médico (agregadas el 17/11/2026, §6.3).
+    # Respuestas breves del paciente a las preguntas del médico (agregadas el 17/11/2026).
     ("PAC-R-04", "parcial", [("IZT", "Hoy")]),
     ("PAC-R-05", "parcial", [("IZT", "Ayer")]),
     ("PAC-R-06", "parcial", [("IZT", "Antier")]),

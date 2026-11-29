@@ -17,10 +17,15 @@ export function resolverRecurso(
   politica: PoliticaRecursos,
 ): Disponibilidad {
   if (!recursoId) return { estado: 'bloqueado', motivo: 'sin-recurso' };
+
   const recurso = catalogo.recursos.find((r) => r.id === recursoId);
+
   if (!recurso) return { estado: 'bloqueado', motivo: 'sin-recurso' };
+
   if (recurso.estado === 'validado') return { estado: 'validado', recurso };
+
   if (politica === 'desarrollo') return { estado: 'prueba', recurso };
+
   return { estado: 'bloqueado', motivo: 'recurso-no-validado', recurso };
 }
 

@@ -32,7 +32,7 @@ function politicaDeContenido(): Plugin {
   };
 }
 
-// `host: '127.0.0.1'` mantiene el servidor de desarrollo en loopback (TECHSTAR_MVP.md §5).
+// `host: '127.0.0.1'` mantiene el servidor de desarrollo en loopback.
 // La red local solo se abre desde el modo médico de Electron, con vinculación (etapa B).
 // `base: './'`: Electron carga `dist/index.html` desde disco.
 export default defineConfig({

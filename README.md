@@ -69,7 +69,9 @@ Ambas laptops tienen que estar en la misma red Wi-Fi y tener el proyecto instala
    npm run electron:medico
    ```
 
-   Si Windows pide permiso en el firewall, permitan el acceso solo en redes privadas. En el panel «Vincular el equipo del paciente»
+   Si Windows pide permiso en el firewall, permitan el acceso solo en redes privadas. En una red ajena, como la de la
+   universidad, Windows la marca como pública y bloquea la conexión: en la regla del firewall de la app
+   permitan también «Pública» solo durante la prueba y desmárquenla al terminar. En el panel «Vincular el equipo del paciente»
    aparece el código de vinculación de 10 caracteres y, en letra pequeña debajo, la dirección de la laptop (por ejemplo
    `192.168.1.20:47100`).
 
@@ -80,7 +82,7 @@ Ambas laptops tienen que estar en la misma red Wi-Fi y tener el proyecto instala
    ```
 
    Escriban solo el código que muestra la laptop del médico y pulsen «Vincular». El equipo encuentra solo a la
-   computadora del médico en la misma red (D56). Si no la encuentra, usen «Conectar escribiendo la dirección» con la
+   computadora del médico en la misma red. Si no la encuentra, usen «Conectar escribiendo la dirección» con la
    dirección que aparece en pequeño bajo el código.
 
 3. Al conectarse, el paciente ve «Conectado con la computadora del médico» y el médico «Laptop del paciente
@@ -88,8 +90,7 @@ Ambas laptops tienen que estar en la misma red Wi-Fi y tener el proyecto instala
 
 Si no logran conectarse, lo más probable es que la red de la universidad tenga aislados los equipos entre sí. En ese
 caso, conecten ambas laptops al punto de acceso de un celular. La red debe permitir que los equipos se vean entre sí;
-en redes con aislamiento de clientes (algunas universidades y hospitales), comparte la red desde un celular. El protocolo completo de esta prueba está en
-[guias/PRUEBA_DOS_LAPTOPS.md](guias/PRUEBA_DOS_LAPTOPS.md).
+en redes con aislamiento de clientes (algunas universidades y hospitales), comparte la red desde un celular.
 
 ## Prueba rápida
 
@@ -99,8 +100,6 @@ en redes con aislamiento de clientes (algunas universidades y hospitales), compa
 3. Médico: buscar `alergia`, pulsar «Mostrar al paciente» en la pregunta y después «Enviar al paciente».
 4. Paciente: pulsar «No entendí». Al médico le aparece un aviso para que elija otra frase.
 5. Médico: «Finalizar consulta» → «Terminar y borrar». Las dos vistas se vacían.
-
-El guion completo, con los casos de error y la captura con cámara, está en [guias/GUION_DEMO.md](guias/GUION_DEMO.md).
 
 ## Comandos
 
@@ -121,7 +120,7 @@ El guion completo, con los casos de error y la captura con cámara, está en [gu
 En la vista del paciente hay un botón «Captura en LSM» que graba un clip de hasta 15 segundos. El reconocedor que
 incluimos es experimental: solo conoce 8 señas, y con personas que no aparecen en los videos de entrenamiento casi
 nunca acierta, así que lo normal es que responda «No reconocimos tu seña». Los resultados de su evaluación están en
-[guias/RECONOCEDOR.md](guias/RECONOCEDOR.md).
+[recursos-candidatos/evaluacion-reconocedor.json](recursos-candidatos/evaluacion-reconocedor.json).
 
 En Windows, si la cámara no enciende, revisen *Configuración › Privacidad › Cámara* y activen el acceso para
 aplicaciones de escritorio.
@@ -133,9 +132,7 @@ tocar código:
 
 1. Editen el archivo; lo más sencillo es copiar una entrada parecida y cambiarle los datos.
 2. Corran `npm run validar-catalogo` y corrijan lo que marque.
-3. Corran `npm run docs-recursos` para actualizar el inventario [guias/RECURSOS_LSM.md](guias/RECURSOS_LSM.md).
-
-La descripción de cada campo y los pasos para registrar un video validado están en [guias/CATALOGO.md](guias/CATALOGO.md).
+3. Corran `npm run docs-recursos` para actualizar el inventario [catalogo/RECURSOS_LSM.md](catalogo/RECURSOS_LSM.md).
 
 ## Privacidad
 
@@ -149,5 +146,3 @@ La descripción de cada campo y los pasos para registrar un video validado está
 - Terminado: la consulta completa en una pantalla, la conexión entre dos laptops y la captura con cámara.
 - Pendiente: hacer la prueba con dos laptops reales, conseguir videos en LSM validados y muestras para entrenar el
   reconocedor, y la versión para tableta Android.
-
-La organización del código está explicada en [guias/MODULOS.md](guias/MODULOS.md).

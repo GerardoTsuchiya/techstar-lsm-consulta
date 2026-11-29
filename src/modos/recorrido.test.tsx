@@ -105,7 +105,7 @@ describe('Recorrido de ida y vuelta (etapa A)', () => {
     expect(medico().queryByText(/Intensidad/)).toBeNull();
   });
 
-  it('el paciente responde con un síntoma y desde cuándo en un solo mensaje (respuestas breves, §6.3)', async () => {
+  it('el paciente responde con un síntoma y desde cuándo en un solo mensaje (respuestas breves)', async () => {
     const { user, paciente, medico } = await abrir();
     await cerrarAviso(user, paciente);
     await user.click(paciente().getByRole('button', { name: 'Fiebre' }));
